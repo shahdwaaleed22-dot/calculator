@@ -10,7 +10,7 @@ class calculatorScreen extends StatefulWidget {
 }
 
 class _calculatorScreenState extends State<calculatorScreen> {
-  String resText='';
+  String resText = '';
 
   @override
   Widget build(BuildContext context) {
@@ -24,11 +24,9 @@ class _calculatorScreenState extends State<calculatorScreen> {
               flex: 2,
               child: Container(
                 alignment: Alignment.centerRight,
-                child: Text(resText,
-                  style: TextStyle(
-                    fontSize: 35,
-                    fontWeight: FontWeight.w500,
-                  ),
+                child: Text(
+                  resText,
+                  style: TextStyle(fontSize: 35, fontWeight: FontWeight.w500),
                 ),
               ),
             ),
@@ -53,7 +51,6 @@ class _calculatorScreenState extends State<calculatorScreen> {
                                 backgroundTextColor:
                                     CalculatorColors.whiteColor,
                                 onButton: clear,
-
                               ),
                               ButtonCalculator(
                                 text: '',
@@ -62,7 +59,6 @@ class _calculatorScreenState extends State<calculatorScreen> {
                                     CalculatorColors.whiteColor,
                                 onButton: onBack,
                                 icons: true,
-
                               ),
                               ButtonCalculator(
                                 text: '/',
@@ -70,7 +66,6 @@ class _calculatorScreenState extends State<calculatorScreen> {
                                 backgroundTextColor:
                                     CalculatorColors.whiteColor,
                                 onButton: onOperator,
-
                               ),
                             ],
                           ),
@@ -82,21 +77,9 @@ class _calculatorScreenState extends State<calculatorScreen> {
                             spacing: 8,
 
                             children: [
-                              ButtonCalculator(
-                                text: '7',
-                                onButton: button,
-
-                              ),
-                              ButtonCalculator(
-                                text: '8',
-                                onButton: button,
-
-                              ),
-                              ButtonCalculator(
-                                text: '9',
-                                onButton: button,
-
-                              ),
+                              ButtonCalculator(text: '7', onButton: button),
+                              ButtonCalculator(text: '8', onButton: button),
+                              ButtonCalculator(text: '9', onButton: button),
                             ],
                           ),
                         ),
@@ -107,21 +90,9 @@ class _calculatorScreenState extends State<calculatorScreen> {
                             spacing: 8,
 
                             children: [
-                              ButtonCalculator(
-                                text: '4',
-                                onButton: button,
-
-                              ),
-                              ButtonCalculator(
-                                text: '5',
-                                onButton: button,
-
-                              ),
-                              ButtonCalculator(
-                                text: '6',
-                                onButton: button,
-
-                              ),
+                              ButtonCalculator(text: '4', onButton: button),
+                              ButtonCalculator(text: '5', onButton: button),
+                              ButtonCalculator(text: '6', onButton: button),
                             ],
                           ),
                         ),
@@ -131,21 +102,9 @@ class _calculatorScreenState extends State<calculatorScreen> {
                             spacing: 8,
 
                             children: [
-                              ButtonCalculator(
-                                text: '1',
-                                onButton: button,
-
-                              ),
-                              ButtonCalculator(
-                                text: '2',
-                                onButton: button,
-
-                              ),
-                              ButtonCalculator(
-                                text: '3',
-                                onButton: button,
-
-                              ),
+                              ButtonCalculator(text: '1', onButton: button),
+                              ButtonCalculator(text: '2', onButton: button),
+                              ButtonCalculator(text: '3', onButton: button),
                             ],
                           ),
                         ),
@@ -159,66 +118,51 @@ class _calculatorScreenState extends State<calculatorScreen> {
                                 text: '0',
                                 flex: 2,
                                 onButton: button,
-
                               ),
-                              ButtonCalculator(
-                                text: '.',
-                                onButton: button,
-
-                              ),
+                              ButtonCalculator(text: '.', onButton: button),
                             ],
                           ),
                         ),
                       ],
                     ),
                   ),
-                  Expanded(child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                    ButtonCalculator(
-                      text: '*',
-                      flex: 2,
-                      background: CalculatorColors.darkBlueColor,
-                      backgroundTextColor:
-                      CalculatorColors.whiteColor,
-                      onButton: onOperator,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        ButtonCalculator(
+                          text: '*',
+                          flex: 2,
+                          background: CalculatorColors.darkBlueColor,
+                          backgroundTextColor: CalculatorColors.whiteColor,
+                          onButton: onOperator,
+                        ),
 
+                        ButtonCalculator(
+                          text: '-',
+                          flex: 2,
+                          background: CalculatorColors.darkBlueColor,
+                          backgroundTextColor: CalculatorColors.whiteColor,
+                          onButton: onOperator,
+                        ),
+
+                        ButtonCalculator(
+                          text: '+',
+                          flex: 3,
+                          background: CalculatorColors.darkBlueColor,
+                          backgroundTextColor: CalculatorColors.whiteColor,
+                          onButton: onOperator,
+                        ),
+
+                        ButtonCalculator(
+                          text: '=',
+                          flex: 3,
+                          background: CalculatorColors.lightBlueColor,
+                          backgroundTextColor: CalculatorColors.whiteColor,
+                          onButton: equal,
+                        ),
+                      ],
                     ),
-
-                    ButtonCalculator(
-                      text: '-',
-                      flex: 2,
-                      background: CalculatorColors.darkBlueColor,
-                      backgroundTextColor:
-                      CalculatorColors.whiteColor,
-                      onButton: onOperator,
-
-                    ),
-
-                    ButtonCalculator(
-                      text: '+',
-                      flex: 3,
-                      background: CalculatorColors.darkBlueColor,
-                      backgroundTextColor:
-                      CalculatorColors.whiteColor,
-                      onButton: onOperator,
-
-                    ),
-
-                    ButtonCalculator(
-                      text: '=',
-                      flex: 3,
-                      background: CalculatorColors.lightBlueColor,
-                      backgroundTextColor:
-                      CalculatorColors.whiteColor,
-                      onButton: equal,
-
-                    ),
-
-
-
-                  ],
-                  ),
                   ),
                 ],
               ),
@@ -229,83 +173,64 @@ class _calculatorScreenState extends State<calculatorScreen> {
     );
   }
 
-  void  button(String text){
-    if(text=='.'&&resText.contains('.')){
+  void button(String text) {
+    if (text == '.' && resText.contains('.')) {
       return;
     }
-   resText+=text;
-   setState(() {
-
-   }
-   );
-}
-String operator='';
-  String lhs='';
-void onOperator(String clickOperator){
-  if(operator.isEmpty){
-    lhs=resText;
-
+    resText += text;
+    setState(() {});
   }
-  else{
-    String rhs=resText;
-   lhs= calculator(lhs,operator,rhs);
+
+  String operator = '';
+  String lhs = '';
+  void onOperator(String clickOperator) {
+    if (operator.isEmpty) {
+      lhs = resText;
+    } else {
+      String rhs = resText;
+      lhs = calculator(lhs, operator, rhs);
+    }
+    operator = clickOperator;
+    resText = '';
+    setState(() {});
   }
-  operator=clickOperator;
-  resText='';
-setState(() {
 
-});
-
-}
-void equal(String text){
-   String rhs=resText;
-resText=calculator(lhs, operator, rhs);
-lhs='';
-operator='';
-setState(() {
-
-});
-
-
-}
-
-void clear(String text){
-  lhs='';
-  operator='';
-  resText='';
-  setState(() {
-
-  });
-}
-void onBack(String text){
-  if(resText.isEmpty){
-    return;
+  void equal(String text) {
+    String rhs = resText;
+    resText = calculator(lhs, operator, rhs);
+    lhs = '';
+    operator = '';
+    setState(() {});
   }
-     resText=resText.substring(0,resText.length-1);
-     setState(() {
 
-     });
-}
+  void clear(String text) {
+    lhs = '';
+    operator = '';
+    resText = '';
+    setState(() {});
+  }
 
+  void onBack(String text) {
+    if (resText.isEmpty) {
+      return;
+    }
+    resText = resText.substring(0, resText.length - 1);
+    setState(() {});
+  }
 
   String calculator(String lhs, String operator, String rhs) {
-  double num1=double.parse(lhs);
-  double num2=double.parse(rhs);
-  double res=0.0;
-  if(operator=='+'){
-    res=num1+num2;
+    double num1 = double.parse(lhs);
+    double num2 = double.parse(rhs);
+    double res = 0.0;
+    if (operator == '+') {
+      res = num1 + num2;
+    } else if (operator == '-') {
+      res = num1 - num2;
+    } else if (operator == '*') {
+      res = num1 * num2;
+    } else if (operator == '/') {
+      res = num1 / num2;
+    }
+    return res.toString();
   }
-  else if(operator=='-'){
-    res=num1-num2;
-  }  else if(operator=='*'){
-  res=num1*num2;
-  }
-  else if(operator=='/'){
-  res=num1/num2;
-  }
-  return res.toString();
-
-
-
-}
 }
